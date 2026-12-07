@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101318">
+  <meta name="description" content="A private, offline-friendly wellness companion.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Wellness Companion</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">YOUR DAILY RESET</p><h1>Wellness Companion</h1></div>
+    <span class="privacy"><span class="dot"></span> Stored on this phone</span>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="routine">Routine</button>
+      <button class="tab" data-tab="trackers">Trackers</button>
+      <button class="tab" data-tab="bmi">BMI</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <section id="routine" class="panel active">
+      <div class="section-head"><div><p class="eyebrow" id="todayLabel">TODAY</p><h2>Your routine</h2></div><button id="resetRoutine" class="quiet-btn">Reset checks</button></div>
+      <div class="card">
+        <h3>Morning</h3>
+        <label class="check-row"><input type="checkbox" data-habit="morning-cleanser"><span><b>Cleanser</b><small>Wash your face gently</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="morning-moisturizer"><span><b>Moisturizer</b><small>Apply a comfortable layer</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="sunscreen"><span><b>Sunscreen</b><small>Use your SPF as directed</small></span></label>
+      </div>
+      <div class="card">
+        <h3>During work</h3>
+        <label class="check-row"><input type="checkbox" data-habit="walk-11"><span><b>11:00 AM · 2-minute walk</b><small>Stand up and move a little</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="lunch-walk"><span><b>After lunch · 5-minute walk</b><small>Keep it easy and practical</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="walk-430"><span><b>4:30 PM · 3-minute walk</b><small>A short movement break</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="water"><span><b>Drink water regularly</b><small>Use the Trackers tab to log glasses</small></span></label>
+      </div>
+      <div class="card">
+        <h3>Evening</h3>
+        <label class="check-row"><input type="checkbox" data-habit="night-cleanser"><span><b>Night cleanser</b><small>Clean your face</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="night-moisturizer"><span><b>Night moisturizer</b><small>Finish your simple routine</small></span></label>
+        <label class="check-row"><input type="checkbox" data-habit="prepare-sleep"><span><b>Wind down</b><small>Give yourself a little time to settle</small></span></label>
+      </div>
+      <p class="note">Keep the plan manageable. A short routine you repeat is more useful than an ambitious one you cannot sustain.</p>
+    </section>
+
+    <section id="trackers" class="panel">
+      <div class="section-head"><div><p class="eyebrow">SMALL STEPS ADD UP</p><h2>Trackers</h2></div></div>
+      <div class="card">
+        <div class="metric-head"><div><h3>Water intake</h3><p class="muted">Today · one glass = 250 ml</p></div><div class="big-number"><span id="waterCount">0</span><small>glasses</small></div></div>
+        <div class="water-track"><div id="waterFill"></div></div>
+        <div class="button-row"><button id="waterMinus" class="secondary">− One glass</button><button id="waterPlus" class="primary">+ One glass</button></div>
+        <p class="muted" id="waterMl">0 ml logged</p>
+      </div>
+      <div class="card">
+        <h3>Weight log</h3>
+        <p class="muted">Log consistently, ideally under similar conditions. Daily fluctuations are normal.</p>
+        <form id="weightForm" class="inline-form">
+          <label for="weightInput">Weight (kg)</label>
+          <input id="weightInput" type="number" min="20" max="350" step="0.1" placeholder="e.g. 99.4" required>
+          <button class="primary" type="submit">Save</button>
+        </form>
+        <p id="weightStatus" class="muted" aria-live="polite"></p>
+        <div id="weightHistory" class="history"></div>
+        <div class="button-row"><button id="exportData" class="secondary">Export my data</button><button id="clearWeights" class="danger-quiet">Clear weight log</button></div>
+      </div>
+    </section>
+
+    <section id="bmi" class="panel">
+      <div class="section-head"><div><p class="eyebrow">A ROUGH SCREENING MEASURE</p><h2>BMI calculator</h2></div></div>
+      <div class="card">
+        <form id="bmiForm">
+          <label for="heightInput">Height (cm)</label>
+          <input id="heightInput" type="number" min="80" max="250" step="0.1" value="166" required>
+          <label for="bmiWeightInput">Weight (kg)</label>
+          <input id="bmiWeightInput" type="number" min="20" max="350" step="0.1" value="101" required>
+          <button class="primary full" type="submit">Calculate BMI</button>
+        </form>
+        <div id="bmiResult" class="bmi-result" aria-live="polite"><span class="muted">Enter your height and weight, then calculate.</span></div>
+        <p class="note">BMI is a screening tool, not a diagnosis. It does not directly measure body fat or distinguish muscle from fat.</p>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="section-head"><div><p class="eyebrow">YOUR PHONE, YOUR CHOICES</p><h2>Settings</h2></div></div>
+      <div class="card">
+        <h3>Daily reminders</h3>
+        <p class="muted">Choose reminder times. Notifications work only if your browser/device supports them and permission is granted. This PWA cannot guarantee reminders when fully closed.</p>
+        <label class="setting-row"><span><b>Morning routine</b><small>Skincare check-in</small></span><input id="reminderMorning" type="time" value="07:20"></label>
+        <label class="setting-row"><span><b>Movement break</b><small>Short walk or stretch</small></span><input id="reminderMove" type="time" value="11:00"></label>
+        <label class="setting-row"><span><b>Evening routine</b><small>Wind down and skincare</small></span><input id="reminderEvening" type="time" value="21:00"></label>
+        <label class="setting-row"><span><b>Enable reminders</b><small>Requires notification permission</small></span><input id="remindersEnabled" type="checkbox"></label>
+        <div class="button-row"><button id="saveSettings" class="primary">Save settings</button><button id="testNotification" class="secondary">Test notification</button></div>
+        <p id="settingsStatus" class="muted" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h3>Privacy and backup</h3>
+        <p class="muted">Your routine, water count, settings and weight log are stored in this browser on this phone. Clearing browser/site data can erase them. Export your data regularly if you want a backup.</p>
+        <button id="exportAll" class="secondary full">Export all data</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>Wellness Companion</span><span>Simple · Private · Offline-friendly</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
